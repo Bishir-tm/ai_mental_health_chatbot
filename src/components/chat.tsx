@@ -74,7 +74,7 @@ export function Chat() {
 
   return (
     <div className="flex flex-col h-screen w-full bg-background font-body">
-      <header className="flex items-center p-4 border-b shadow-sm shrink-0">
+      <header className="flex items-center p-4 border-b shrink-0">
         <BrainCircuit className="h-8 w-8 text-primary" />
         <h1 className="text-2xl font-headline ml-3 text-foreground tracking-tight">AI Mental Health Support</h1>
       </header>
@@ -91,25 +91,25 @@ export function Chat() {
                 )}
               >
                 {message.role === 'assistant' && (
-                  <Avatar className="h-10 w-10 border-2 border-primary/50 shrink-0">
-                    <AvatarFallback className="bg-primary/20">
+                  <Avatar className="h-10 w-10 border-2 border-primary/50 shrink-0 rounded-none">
+                    <AvatarFallback className="bg-primary/20 rounded-none">
                       <Bot className="h-6 w-6 text-primary" />
                     </AvatarFallback>
                   </Avatar>
                 )}
                 <div
                   className={cn(
-                    'max-w-[80%] sm:max-w-md lg:max-w-xl rounded-2xl p-3 sm:p-4 text-base leading-relaxed',
+                    'max-w-[80%] sm:max-w-md lg:max-w-xl p-3 sm:p-4 text-base leading-relaxed',
                     message.role === 'user'
-                      ? 'bg-primary text-primary-foreground rounded-br-none shadow-md'
-                      : 'bg-card text-card-foreground shadow-sm border rounded-bl-none'
+                      ? 'bg-primary text-primary-foreground border'
+                      : 'bg-card text-card-foreground border'
                   )}
                 >
                   <p>{message.content}</p>
                 </div>
                 {message.role === 'user' && (
-                  <Avatar className="h-10 w-10 border-2 border-accent/50 shrink-0">
-                    <AvatarFallback className="bg-accent/20">
+                  <Avatar className="h-10 w-10 border-2 border-accent/50 shrink-0 rounded-none">
+                    <AvatarFallback className="bg-accent/20 rounded-none">
                       <User className="h-6 w-6 text-accent-foreground" />
                     </AvatarFallback>
                   </Avatar>
@@ -118,12 +118,12 @@ export function Chat() {
             ))}
             {isLoading && (
               <div className="flex items-start gap-3 sm:gap-4 justify-start">
-                <Avatar className="h-10 w-10 border-2 border-primary/50 shrink-0">
-                  <AvatarFallback className="bg-primary/20">
+                <Avatar className="h-10 w-10 border-2 border-primary/50 shrink-0 rounded-none">
+                  <AvatarFallback className="bg-primary/20 rounded-none">
                     <Bot className="h-6 w-6 text-primary" />
                   </AvatarFallback>
                 </Avatar>
-                <div className="max-w-md lg:max-w-xl rounded-2xl p-4 bg-card text-card-foreground shadow-sm border rounded-bl-none">
+                <div className="max-w-md lg:max-w-xl p-4 bg-card text-card-foreground border">
                     <div className="flex items-center space-x-2">
                         <span className="h-2 w-2 bg-muted-foreground rounded-full animate-pulse [animation-delay:-0.3s]"></span>
                         <span className="h-2 w-2 bg-muted-foreground rounded-full animate-pulse [animation-delay:-0.15s]"></span>
@@ -137,7 +137,7 @@ export function Chat() {
         </ScrollArea>
       </main>
       
-      <footer className="p-4 border-t bg-background/80 backdrop-blur-sm shrink-0">
+      <footer className="p-4 border-t bg-background shrink-0">
         <form onSubmit={handleSubmit} className="flex items-center gap-2 sm:gap-4 max-w-4xl mx-auto">
           <Input
             value={input}
