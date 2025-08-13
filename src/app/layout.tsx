@@ -3,7 +3,7 @@ import './globals.css';
 import { Toaster } from "@/components/ui/toaster"
 
 export const metadata: Metadata = {
-  title: 'Research Project',
+  title: 'AI Mental Health Support',
   description: 'A research project to build an AI model for mental health support.',
 };
 

@@ -1,5 +1,5 @@
 import { Chat } from '@/components/chat';
 
-export default function ResearchPage() {
+export default function Page() {
   return <Chat />;
 }

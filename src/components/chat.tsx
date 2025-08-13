@@ -76,7 +76,7 @@ export function Chat() {
     <div className="flex flex-col h-screen w-full bg-background font-body">
       <header className="flex items-center p-4 border-b shadow-sm shrink-0">
         <BrainCircuit className="h-8 w-8 text-primary" />
-        <h1 className="text-2xl font-headline ml-3 text-foreground tracking-tight">Research Chat</h1>
+        <h1 className="text-2xl font-headline ml-3 text-foreground tracking-tight">AI Mental Health Support</h1>
       </header>
       
       <main className="flex-1 overflow-hidden">
