@@ -35,10 +35,10 @@ const prompt = ai.definePrompt({
   User History: {{{userHistory}}}
 
   Based on the user's input, generate a response that offers coping strategies and supportive guidance, using CBT principles.
-  The response should be conversational and easy to understand. Focus on providing actionable advice and positive reinforcement.
+  The response should be conversational, concise, and easy to understand, consisting of only a few sentences. Focus on providing actionable advice and positive reinforcement.
 
   User Input: {{{userInput}}}
-  Response:`, 
+  Response:`,
 });
 
 const therapeuticResponseFlow = ai.defineFlow(
