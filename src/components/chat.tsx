@@ -6,7 +6,6 @@ import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { ScrollArea } from '@/components/ui/scroll-area';
 import { Avatar, AvatarFallback } from '@/components/ui/avatar';
-import { Bot, BrainCircuit, SendHorizontal, User } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import { useToast } from "@/hooks/use-toast";
 
@@ -75,7 +74,6 @@ export function Chat() {
   return (
     <div className="flex flex-col h-screen w-full bg-background font-body">
       <header className="flex items-center p-4 border-b shrink-0">
-        <BrainCircuit className="h-8 w-8 text-primary" />
         <h1 className="text-2xl font-headline ml-3 text-foreground tracking-tight">AI Mental Health Support</h1>
       </header>
       
@@ -93,7 +91,7 @@ export function Chat() {
                 {message.role === 'assistant' && (
                   <Avatar className="h-10 w-10 border-2 border-primary/50 shrink-0 rounded-none">
                     <AvatarFallback className="bg-primary/20 rounded-none">
-                      <Bot className="h-6 w-6 text-primary" />
+                      AI
                     </AvatarFallback>
                   </Avatar>
                 )}
@@ -110,7 +108,7 @@ export function Chat() {
                 {message.role === 'user' && (
                   <Avatar className="h-10 w-10 border-2 border-accent/50 shrink-0 rounded-none">
                     <AvatarFallback className="bg-accent/20 rounded-none">
-                      <User className="h-6 w-6 text-accent-foreground" />
+                      User
                     </AvatarFallback>
                   </Avatar>
                 )}
@@ -120,7 +118,7 @@ export function Chat() {
               <div className="flex items-start gap-3 sm:gap-4 justify-start">
                 <Avatar className="h-10 w-10 border-2 border-primary/50 shrink-0 rounded-none">
                   <AvatarFallback className="bg-primary/20 rounded-none">
-                    <Bot className="h-6 w-6 text-primary" />
+                    AI
                   </AvatarFallback>
                 </Avatar>
                 <div className="max-w-md lg:max-w-xl p-4 bg-card text-card-foreground border">
@@ -148,8 +146,8 @@ export function Chat() {
             autoComplete="off"
             aria-label="Chat input"
           />
-          <Button type="submit" size="icon" className="h-12 w-12 shrink-0" disabled={isLoading || !input.trim()}>
-            <SendHorizontal className="h-6 w-6" />
+          <Button type="submit" className="h-12 shrink-0" disabled={isLoading || !input.trim()}>
+            Send
             <span className="sr-only">Send Message</span>
           </Button>
         </form>
