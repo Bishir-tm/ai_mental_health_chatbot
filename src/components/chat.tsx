@@ -26,6 +26,12 @@ export function Chat() {
     scrollToBottom();
   }, [messages, isLoading]);
 
+  const handleNewChat = () => {
+    setMessages([
+      { id: 'init', role: 'assistant', content: "Hello. How are you feeling today?" }
+    ]);
+  };
+
   const handleSubmit = async (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     if (!input.trim() || isLoading) return;
@@ -73,8 +79,11 @@ export function Chat() {
 
   return (
     <div className="flex flex-col h-screen w-full bg-background font-body">
-      <header className="flex items-center p-4 border-b shrink-0">
-        <h1 className="text-2xl font-headline ml-3 text-foreground tracking-tight">AI Mental Health Support</h1>
+      <header className="flex items-center justify-between p-4 border-b shrink-0">
+        <h1 className="text-2xl font-headline text-foreground tracking-tight">AI Mental Health Support</h1>
+        <Button onClick={handleNewChat} variant="outline">
+          New Chat
+        </Button>
       </header>
       
       <main className="flex-1 overflow-hidden">
@@ -148,7 +157,6 @@ export function Chat() {
           />
           <Button type="submit" className="h-12 shrink-0" disabled={isLoading || !input.trim()}>
             Send
-            <span className="sr-only">Send Message</span>
           </Button>
         </form>
       </footer>
