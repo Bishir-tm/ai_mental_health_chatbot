@@ -13,7 +13,7 @@ import { useToast } from "@/hooks/use-toast";
 export function Chat() {
   const { toast } = useToast();
   const [messages, setMessages] = useState<Message[]>([
-    { id: 'init', role: 'assistant', content: "Hello. This is a research project. How are you feeling today?" }
+    { id: 'init', role: 'assistant', content: "Hello. How are you feeling today?" }
   ]);
   const [input, setInput] = useState('');
   const [isLoading, setIsLoading] = useState(false);
