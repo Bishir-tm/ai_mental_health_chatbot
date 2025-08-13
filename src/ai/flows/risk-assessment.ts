@@ -1,7 +1,7 @@
 'use server';
 
 /**
- * @fileOverview Implements the risk assessment flow for the HopeChat application.
+ * @fileOverview Implements the risk assessment flow for the application.
  *
  * - assessRisk - Assesses the risk level of user input and suggests professional referral if necessary.
  * - RiskAssessmentInput - The input type for the assessRisk function.
