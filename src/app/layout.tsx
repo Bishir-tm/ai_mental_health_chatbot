@@ -4,7 +4,7 @@ import { Toaster } from "@/components/ui/toaster"
 
 export const metadata: Metadata = {
   title: 'Research Project',
-  description: 'Your AI companion for mental well-being.',
+  description: 'A research project to build an AI model for mental health support.',
 };
 
 export default function RootLayout({
