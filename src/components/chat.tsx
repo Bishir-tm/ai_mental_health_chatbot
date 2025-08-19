@@ -8,6 +8,17 @@ import { ScrollArea } from '@/components/ui/scroll-area';
 import { cn } from '@/lib/utils';
 import { useToast } from "@/hooks/use-toast";
 import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert';
+import {
+  AlertDialog,
+  AlertDialogAction,
+  AlertDialogContent,
+  AlertDialogDescription,
+  AlertDialogFooter,
+  AlertDialogHeader,
+  AlertDialogTitle,
+  AlertDialogTrigger,
+} from "@/components/ui/alert-dialog"
+
 
 export function Chat() {
   const { toast } = useToast();
@@ -95,9 +106,32 @@ export function Chat() {
     <div className="flex flex-col h-screen w-full bg-background font-body">
       <header className="flex items-center justify-between p-4 border-b shrink-0">
         <h1 className="text-2xl font-headline text-foreground tracking-tight">AI Mental Health Support</h1>
-        <Button onClick={handleNewChat} variant="outline">
-          New Chat
-        </Button>
+        <div className="flex items-center gap-2">
+          <AlertDialog>
+            <AlertDialogTrigger asChild>
+              <Button variant="destructive">Emergency</Button>
+            </AlertDialogTrigger>
+            <AlertDialogContent>
+              <AlertDialogHeader>
+                <AlertDialogTitle>Immediate Support Available</AlertDialogTitle>
+                <AlertDialogDescription>
+                  <p>
+                    If you are in a crisis, please reach out for help. Your safety is the most important thing.
+                  </p>
+                  <p className="font-bold my-2">
+                    You can call the Nigerian emergency hotline at 112, or reach out to the Suicide Research and Prevention Initiative (SURPIN) at 08092106463.
+                  </p>
+                </AlertDialogDescription>
+              </AlertDialogHeader>
+              <AlertDialogFooter>
+                <AlertDialogAction>Close</AlertDialogAction>
+              </AlertDialogFooter>
+            </AlertDialogContent>
+          </AlertDialog>
+          <Button onClick={handleNewChat} variant="outline">
+            New Chat
+          </Button>
+        </div>
       </header>
       
       <main className="flex-1 overflow-hidden">
