@@ -8,6 +8,8 @@ import { ScrollArea } from '@/components/ui/scroll-area';
 import { Avatar, AvatarFallback } from '@/components/ui/avatar';
 import { cn } from '@/lib/utils';
 import { useToast } from "@/hooks/use-toast";
+import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert';
+import { Phone } from 'lucide-react';
 
 export function Chat() {
   const { toast } = useToast();
@@ -16,6 +18,7 @@ export function Chat() {
   ]);
   const [input, setInput] = useState('');
   const [isLoading, setIsLoading] = useState(false);
+  const [isCrisis, setIsCrisis] = useState(false);
   const messagesEndRef = useRef<HTMLDivElement>(null);
 
   const scrollToBottom = () => {
@@ -30,11 +33,12 @@ export function Chat() {
     setMessages([
       { id: 'init', role: 'assistant', content: "Hello. How are you feeling today?" }
     ]);
+    setIsCrisis(false);
   };
 
   const handleSubmit = async (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
-    if (!input.trim() || isLoading) return;
+    if (!input.trim() || isLoading || isCrisis) return;
 
     const userMessage: Message = {
       id: Date.now().toString(),
@@ -64,6 +68,9 @@ export function Chat() {
           content: result.response,
         };
         setMessages(prev => [...prev, assistantMessage]);
+        if (result.crisis) {
+          setIsCrisis(true);
+        }
       }
     } catch (error) {
         toast({
@@ -117,7 +124,7 @@ export function Chat() {
                 {message.role === 'user' && (
                   <Avatar className="h-10 w-10 border-2 border-accent/50 shrink-0 rounded-none">
                     <AvatarFallback className="bg-accent/20 rounded-none">
-                      User
+                      You
                     </AvatarFallback>
                   </Avatar>
                 )}
@@ -139,6 +146,25 @@ export function Chat() {
                 </div>
               </div>
             )}
+            {isCrisis && (
+              <Alert variant="destructive" className="max-w-xl mx-auto">
+                <AlertTitle className="flex items-center gap-2">
+                  <Phone />
+                  Immediate Support Available
+                </AlertTitle>
+                <AlertDescription>
+                  <p>
+                    It sounds like you are going through a difficult time. Please reach out for help.
+                  </p>
+                  <p className="font-bold my-2">
+                    You can connect with people who can support you by calling or texting 988 anytime in the US and Canada. In the UK, you can call 111.
+                  </p>
+                  <p>
+                    This chat has been paused. Please start a new chat when you feel ready.
+                  </p>
+                </AlertDescription>
+              </Alert>
+            )}
              <div ref={messagesEndRef} />
           </div>
         </ScrollArea>
@@ -151,11 +177,11 @@ export function Chat() {
             onChange={(e) => setInput(e.target.value)}
             placeholder="Type your message here..."
             className="flex-1 h-12 text-base"
-            disabled={isLoading}
+            disabled={isLoading || isCrisis}
             autoComplete="off"
             aria-label="Chat input"
           />
-          <Button type="submit" className="h-12 shrink-0" disabled={isLoading || !input.trim()}>
+          <Button type="submit" className="h-12 shrink-0" disabled={isLoading || !input.trim() || isCrisis}>
             Send
           </Button>
         </form>

@@ -27,13 +27,13 @@ export async function getAiResponse(chatHistory: Message[]) {
     const riskAssessment = await assessRisk({ userInput });
 
     if (riskAssessment.isHighRisk && riskAssessment.response) {
-      return { response: riskAssessment.response };
+      return { response: riskAssessment.response, crisis: true };
     } else {
       const therapeuticResponseResult = await therapeuticResponse({
         userInput,
         userHistory,
       });
-      return { response: therapeuticResponseResult.response };
+      return { response: therapeuticResponseResult.response, crisis: false };
     }
   } catch (error) {
     console.error('Error getting AI response:', error);
