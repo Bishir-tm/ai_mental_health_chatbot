@@ -9,7 +9,6 @@ import { Avatar, AvatarFallback } from '@/components/ui/avatar';
 import { cn } from '@/lib/utils';
 import { useToast } from "@/hooks/use-toast";
 import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert';
-import { Phone } from 'lucide-react';
 
 export function Chat() {
   const { toast } = useToast();
@@ -105,11 +104,9 @@ export function Chat() {
                 )}
               >
                 {message.role === 'assistant' && (
-                  <Avatar className="h-10 w-10 border-2 border-primary/50 shrink-0 rounded-none">
-                    <AvatarFallback className="bg-primary/20 rounded-none">
-                      AI
-                    </AvatarFallback>
-                  </Avatar>
+                  <div className="h-10 w-10 border-2 border-primary/50 shrink-0 bg-primary/20 flex items-center justify-center">
+                    AI
+                  </div>
                 )}
                 <div
                   className={cn(
@@ -122,21 +119,17 @@ export function Chat() {
                   <p>{message.content}</p>
                 </div>
                 {message.role === 'user' && (
-                  <Avatar className="h-10 w-10 border-2 border-accent/50 shrink-0 rounded-none">
-                    <AvatarFallback className="bg-accent/20 rounded-none">
-                      You
-                    </AvatarFallback>
-                  </Avatar>
+                  <div className="h-10 w-10 border-2 border-accent/50 shrink-0 bg-accent/20 flex items-center justify-center">
+                    You
+                  </div>
                 )}
               </div>
             ))}
             {isLoading && (
               <div className="flex items-start gap-3 sm:gap-4 justify-start">
-                <Avatar className="h-10 w-10 border-2 border-primary/50 shrink-0 rounded-none">
-                  <AvatarFallback className="bg-primary/20 rounded-none">
+                <div className="h-10 w-10 border-2 border-primary/50 shrink-0 bg-primary/20 flex items-center justify-center">
                     AI
-                  </AvatarFallback>
-                </Avatar>
+                </div>
                 <div className="max-w-md lg:max-w-xl p-4 bg-card text-card-foreground border">
                     <div className="flex items-center space-x-2">
                         <span className="h-2 w-2 bg-muted-foreground rounded-full animate-pulse [animation-delay:-0.3s]"></span>
@@ -149,12 +142,11 @@ export function Chat() {
             {isCrisis && (
               <Alert variant="destructive" className="max-w-xl mx-auto">
                 <AlertTitle className="flex items-center gap-2">
-                  <Phone />
                   Immediate Support Available
                 </AlertTitle>
                 <AlertDescription>
                   <p>
-                    It sounds like you are going through a difficult time. Please reach out for help.
+                    It sounds like you are going through a very difficult time. Your safety is the most important thing. Please reach out for help.
                   </p>
                   <p className="font-bold my-2">
                     You can connect with people who can support you by calling or texting 988 anytime in the US and Canada. In the UK, you can call 111.

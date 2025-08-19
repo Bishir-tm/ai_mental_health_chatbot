@@ -40,7 +40,7 @@ const prompt = ai.definePrompt({
 
   If the user is in a high-risk situation (imminent danger):
   1. Set isHighRisk to true.
-  2. Generate a clear, direct, and non-judgmental response that includes the National Suicide Prevention Lifeline number. The response should be something like: "It sounds like you are in a difficult situation. Please call or text 988 in the US and Canada, or call 111 in the UK, to connect with someone who can support you."
+  2. Generate a response that is first calming and empathetic, then clearly and directly provides resources. The response should be something like: "It sounds like you are going through a very difficult time, and I want you to know that your safety is the most important thing. Please connect with someone who can support you right now. You can call or text 988 in the US and Canada, or call 111 in the UK."
 
   If the user is NOT in a high-risk situation (no imminent danger, even if they express sadness or hopelessness):
   1. Set isHighRisk to false.
