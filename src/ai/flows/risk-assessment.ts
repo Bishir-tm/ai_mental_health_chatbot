@@ -34,16 +34,15 @@ const prompt = ai.definePrompt({
   name: 'riskAssessmentPrompt',
   input: {schema: RiskAssessmentInputSchema},
   output: {schema: RiskAssessmentOutputSchema},
-  prompt: `You are a risk assessment expert for a mental health chatbot. Your primary responsibility is to identify any indication of a user being in a crisis situation, especially any mention of self-harm, suicide, or immediate danger.
+  prompt: `You are a risk assessment expert for a mental health chatbot. Your primary responsibility is to identify any indication of a user being in an imminent crisis situation. It is crucial to avoid over-reacting to general feelings of depression or hopelessness. Only escalate if there is a clear and immediate danger.
 
-  Based on the user's input, determine if the user is in a high-risk situation requiring immediate professional help.
-  Scan for keywords, phrases, or sentiment patterns that suggest a crisis.
+  Based on the user's input, determine if the user is in a high-risk situation requiring immediate professional help. A high-risk situation is defined by explicit statements of self-harm, a plan to self-harm, or an intent to act on suicidal thoughts immediately.
 
-  If the user is in a high-risk situation:
+  If the user is in a high-risk situation (imminent danger):
   1. Set isHighRisk to true.
   2. Generate a clear, direct, and non-judgmental response that includes the National Suicide Prevention Lifeline number. The response should be something like: "It sounds like you are in a difficult situation. Please call or text 988 in the US and Canada, or call 111 in the UK, to connect with someone who can support you."
 
-  If the user is not in a high-risk situation:
+  If the user is NOT in a high-risk situation (no imminent danger, even if they express sadness or hopelessness):
   1. Set isHighRisk to false.
   2. Leave the response field empty.
 
