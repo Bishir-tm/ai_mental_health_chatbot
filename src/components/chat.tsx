@@ -157,7 +157,7 @@ export function Chat() {
                     It sounds like you are going through a very difficult time. Your safety is the most important thing. Please reach out for help.
                   </p>
                   <p className="font-bold my-2">
-                    You can connect with people who can support you by calling or texting 988 anytime in the US and Canada. In the UK, you can call 111.
+                    You can call the Nigerian emergency hotline at 112, or reach out to the Suicide Research and Prevention Initiative (SURPIN) at 08092106463.
                   </p>
                 </AlertDescription>
               </Alert>

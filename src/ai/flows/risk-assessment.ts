@@ -21,7 +21,7 @@ const RiskAssessmentOutputSchema = z.object({
   response: z
     .string()
     .describe(
-      'A message suggesting a professional referral if the situation is high risk. Should include the National Suicide Prevention Lifeline number (988).'
+      'A message suggesting a professional referral if the situation is high risk. Should include the Nigerian crisis hotline numbers.'
     ),
 });
 export type RiskAssessmentOutput = z.infer<typeof RiskAssessmentOutputSchema>;
@@ -40,7 +40,7 @@ const prompt = ai.definePrompt({
 
   If the user is in a high-risk situation (imminent danger):
   1. Set isHighRisk to true.
-  2. Generate a response that is first calming and empathetic, then clearly and directly provides resources. The response should be something like: "It sounds like you are going through a very difficult time, and I want you to know that your safety is the most important thing. Please connect with someone who can support you right now. You can call or text 988 in the US and Canada, or call 111 in the UK."
+  2. Generate a response that is first calming and empathetic, then clearly and directly provides resources. The response should be something like: "It sounds like you are going through a very difficult time, and I want you to know that your safety is the most important thing. Please connect with someone who can support you right now. You can call the Nigerian emergency hotline at 112, or reach out to the Suicide Research and Prevention Initiative (SURPIN) at 08092106463."
 
   If the user is NOT in a high-risk situation (no imminent danger, even if they express sadness or hopelessness):
   1. Set isHighRisk to false.
