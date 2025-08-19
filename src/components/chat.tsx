@@ -68,8 +68,6 @@ export function Chat() {
         setMessages(prev => [...prev, assistantMessage]);
         if (result.crisis) {
           setIsCrisis(true);
-        } else {
-          setIsCrisis(false);
         }
       }
     } catch (error) {
