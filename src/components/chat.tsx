@@ -18,13 +18,21 @@ export function Chat() {
   const [isLoading, setIsLoading] = useState(false);
   const [isCrisis, setIsCrisis] = useState(false);
   const messagesEndRef = useRef<HTMLDivElement>(null);
+  const inputRef = useRef<HTMLInputElement>(null);
 
   const scrollToBottom = () => {
     messagesEndRef.current?.scrollIntoView({ behavior: 'smooth' });
   };
 
+  const focusInput = () => {
+    inputRef.current?.focus();
+  }
+
   useEffect(() => {
     scrollToBottom();
+    if (!isLoading) {
+      focusInput();
+    }
   }, [messages, isLoading]);
 
   const handleNewChat = () => {
@@ -32,6 +40,7 @@ export function Chat() {
       { id: 'init', role: 'assistant', content: "Hello. How are you feeling today?" }
     ]);
     setIsCrisis(false);
+    focusInput();
   };
 
   const handleSubmit = async (e: FormEvent<HTMLFormElement>) => {
@@ -161,6 +170,7 @@ export function Chat() {
       <footer className="p-4 border-t bg-background shrink-0">
         <form onSubmit={handleSubmit} className="flex items-center gap-2 sm:gap-4 max-w-4xl mx-auto">
           <Input
+            ref={inputRef}
             value={input}
             onChange={(e) => setInput(e.target.value)}
             placeholder="Type your message here..."
